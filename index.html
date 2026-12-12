@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEPAL EXPLORER 🇳🇵 — 3D Terai Open World</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-card">
+      <div class="flag-badge">🇳🇵 TERAI OPEN WORLD</div>
+      <h1>NEPAL EXPLORER</h1>
+      <p id="loading-status">Initializing Terai Terrain & Chunk Streamer...</p>
+      <div class="progress-bar"><div id="loading-fill"></div></div>
+      <div class="loader-tips">
+        <span>Desktop: WASD Move • Shift Run • Space Jump • E Interact/Vehicle • Drag/Arrows Camera</span>
+        <span>Mobile: Left Joystick • Right Drag Look • Touch Action Buttons</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top HUD -->
+  <header id="top-hud">
+    <div class="hud-left">
+      <div class="location-pill">
+        <span id="district-name">Morang District</span>
+        <strong id="city-name">Biratnagar</strong>
+        <small id="coords-display">X: 0m | Z: 0m</small>
+      </div>
+      <div class="stats-pill">
+        <span id="time-display">☀️ 08:30</span>
+        <span id="weather-display">Clear</span>
+        <span id="money-display">NPR 2,500</span>
+        <span id="fps-display">60 FPS</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="btn-map" class="hud-btn" title="GPS World Map">🗺️ Map</button>
+      <button id="btn-weather" class="hud-btn" title="Cycle Weather/Time">🌦️ Sky</button>
+      <button id="btn-audio" class="hud-btn" title="Toggle Audio">🔊 Sound</button>
+      <button id="btn-graphics" class="hud-btn" title="Graphics Quality">⚙️ Med</button>
+      <button id="btn-fullscreen" class="hud-btn" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <!-- Mini Radar -->
+  <div id="minimap-container">
+    <canvas id="minimap-canvas" width="140" height="140"></canvas>
+    <div id="minimap-label">GPS RADAR</div>
+  </div>
+
+  <!-- Context Action Prompt -->
+  <div id="prompt-banner" class="hidden">
+    <span id="prompt-text">Press [E] or Tap Interact</span>
+  </div>
+
+  <!-- Interactive Modal (NPC Dialogue / Shop / House / Cricket HUD) -->
+  <div id="modal-overlay" class="hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Interaction</h2>
+        <button id="modal-close" class="close-btn">✕</button>
+      </div>
+      <div id="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen GPS Map Overlay -->
+  <div id="worldmap-overlay" class="hidden">
+    <div class="worldmap-card">
+      <div class="modal-header">
+        <h2>🇳🇵 Nepal Terai GPS Map (7 Districts • 11 Cities)</h2>
+        <button id="worldmap-close" class="close-btn">✕</button>
+      </div>
+      <p class="map-hint">Click any city or landmark to Fast Travel via Highway Bus / GPS Waypoint</p>
+      <canvas id="worldmap-canvas" width="760" height="420"></canvas>
+      <div id="city-quick-list" class="city-chips"></div>
+    </div>
+  </div>
+
+  <!-- Cricket Scoreboard Overlay -->
+  <div id="cricket-hud" class="hidden">
+    <div class="cricket-panel">
+      <div class="cricket-score">
+        <span>🏏 NEPAL TERAI CRICKET</span>
+        <strong id="cricket-runs">Runs: 0 / 0 (0.0 Ov)</strong>
+        <span id="cricket-status">Ready to Bat! Tap SWING when ball nears crease.</span>
+      </div>
+      <div class="cricket-btns">
+        <button id="btn-cricket-swing" class="action-btn primary">🏏 SWING BAT</button>
+        <button id="btn-cricket-bowl" class="action-btn">⚾ BOWL</button>
+        <button id="btn-cricket-exit" class="action-btn danger">Exit Pitch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile / Touch Controls -->
+  <div id="mobile-controls">
+    <!-- Left Virtual Joystick -->
+    <div id="joystick-zone">
+      <div id="joystick-base">
+        <div id="joystick-stick"></div>
+      </div>
+    </div>
+
+    <!-- Right Touch Look Zone -->
+    <div id="camera-touch-zone"></div>
+
+    <!-- On-Foot Action Buttons -->
+    <div id="foot-buttons" class="control-cluster">
+      <button id="btn-interact" class="touch-btn accent">🤝 USE</button>
+      <button id="btn-run" class="touch-btn">🏃 RUN</button>
+      <button id="btn-jump" class="touch-btn">⬆️ JUMP</button>
+    </div>
+
+    <!-- Vehicle Controls -->
+    <div id="vehicle-buttons" class="control-cluster hidden">
+      <button id="btn-exit-vehicle" class="touch-btn danger">🚪 EXIT</button>
+      <button id="btn-horn" class="touch-btn">📯 HORN</button>
+      <button id="btn-brake" class="touch-btn">🛑 BRAKE</button>
+      <button id="btn-gas" class="touch-btn accent">⚡ GAS</button>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
